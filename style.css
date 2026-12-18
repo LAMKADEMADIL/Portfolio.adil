@@ -740,6 +740,7 @@ section {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
 }
 
 .about-portrait-wrap {
@@ -892,6 +893,7 @@ section {
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
+  min-width: 0;
 }
 
 .bento-card-label {
@@ -983,6 +985,7 @@ section {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+  min-width: 0;
 }
 
 .about-bento-card {
@@ -990,6 +993,7 @@ section {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
 }
 
 /* Formations Timeline */
@@ -1046,6 +1050,7 @@ section {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  min-width: 0;
 }
 
 .edu-info strong {
@@ -1175,6 +1180,7 @@ section {
 .timeline-item {
   position: relative;
   margin-bottom: 40px;
+  min-width: 0;
 }
 
 .timeline-dot {
@@ -1190,6 +1196,8 @@ section {
 
 .timeline-content {
   padding: 32px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .timeline-header {
@@ -1301,6 +1309,8 @@ section {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .sas-showcase-top {
@@ -1396,6 +1406,7 @@ section {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
 }
 
 .sas-guide-header {
@@ -1433,6 +1444,7 @@ section {
   border-radius: var(--radius-sm);
   background: var(--bg-primary);
   border: 1px solid var(--border);
+  min-width: 0;
 }
 
 .sas-guide-num {
@@ -1453,6 +1465,7 @@ section {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .sas-guide-step strong {
@@ -1476,6 +1489,8 @@ section {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .sas-stage-bar {
@@ -1596,6 +1611,9 @@ section {
   display: flex;
   gap: 10px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  min-width: 0;
   padding: 6px 2px 8px;
   scrollbar-width: thin;
 }
@@ -1818,6 +1836,7 @@ section {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  min-width: 0;
 }
 
 .skills-category.is-hidden {
@@ -1840,6 +1859,12 @@ section {
   display: flex;
   align-items: center;
   gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.skills-cat-title-group > div {
+  min-width: 0;
 }
 
 .skills-cat-icon {
@@ -1912,6 +1937,7 @@ section {
   font-size: 0.92rem;
   color: var(--text-primary);
   font-weight: 600;
+  min-width: 0;
 }
 
 .skill-meta {
@@ -1988,6 +2014,7 @@ section {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   transition: var(--transition);
+  min-width: 0;
 }
 
 .tool-bento-card:hover {
@@ -2492,10 +2519,14 @@ section {
     padding: 18px;
     gap: 18px;
   }
-  .about-portrait-wrap { aspect-ratio: 16 / 10; }
+  .about-portrait-wrap {
+    aspect-ratio: 4 / 3.4;
+    max-height: 320px;
+  }
   .about-bio-card { padding: 24px; }
-  .about-highlights { grid-template-columns: 1fr; gap: 10px; }
+  .about-highlights { grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .about-subgrid { grid-template-columns: 1fr; gap: 18px; }
+  .about-subgrid > .about-bento-card:last-child { grid-column: auto; }
   .about-bento-card { padding: 22px; }
 
   /* --- Skills --- */
@@ -2504,16 +2535,21 @@ section {
   .skills-filter-bar { margin-bottom: 26px; }
 
   /* --- Timeline / Experience --- */
-  .timeline { padding-left: 20px; }
-  .timeline-dot { left: -28px; width: 14px; height: 14px; }
+  .timeline { padding-left: 22px; }
+  .timeline::before { left: 6px; }
+  .timeline-dot { left: -22px; width: 14px; height: 14px; }
   .timeline-content { padding: 20px; }
+  .timeline-project h4 { align-items: flex-start; }
+  .timeline-project .project-icon { flex-shrink: 0; margin-top: 2px; }
   .timeline-tasks li { font-size: 0.88rem; }
   .sas-guide-steps { grid-template-columns: 1fr; }
   .sas-stage-media { min-height: 240px; max-height: 360px; padding: 10px; }
   .sas-stage-media img { max-height: 330px; }
+  .sas-stage-media.is-mobile img { max-height: 320px; }
   .sas-lightbox { padding: 12px; }
-  .sas-lightbox-dialog { padding: 14px; }
-  .sas-lightbox-body img { max-width: calc(100% - 76px); max-height: 62vh; }
+  .sas-lightbox-dialog { padding: 14px; overflow: hidden; }
+  .sas-lightbox-body { gap: 8px; }
+  .sas-lightbox-body img { max-width: calc(100% - 80px); max-height: 62vh; }
   .sas-lb-arrow { width: 32px; height: 32px; }
 
   /* --- Projects --- */
@@ -2530,6 +2566,28 @@ section {
 
   /* --- Back to top --- */
   .back-to-top { bottom: 20px; right: 20px; }
+}
+
+/* ===== 600px ===== */
+@media (max-width: 600px) {
+  .about-highlights { grid-template-columns: 1fr; }
+  .highlight-pill {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    gap: 12px;
+  }
+  .tools-bento-grid { grid-template-columns: 1fr; }
+  .sas-role-tabs { width: 100%; }
+  .sas-stage-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .sas-stage-controls {
+    justify-content: flex-end;
+  }
 }
 
 /* ===== 480px ===== */
@@ -2557,6 +2615,13 @@ section {
   .section-title { font-size: 1.7rem; }
 
   /* --- About --- */
+  .about-availability-badge {
+    font-size: 0.72rem;
+    padding: 5px 10px;
+    left: 10px;
+    bottom: 10px;
+    max-width: calc(100% - 20px);
+  }
   .about-bio-card { padding: 18px; }
   .about-bio-card h3 { font-size: 1.3rem; }
   .about-bio-card p { font-size: 0.94rem; }
@@ -2564,24 +2629,38 @@ section {
   .quick-fact { padding: 9px 10px; }
 
   /* --- Skills --- */
-  .skills-bento-card { padding: 18px; gap: 18px; }
+  .skills-bento-card { padding: 18px; gap: 16px; }
+  .skills-cat-header { gap: 10px; }
+  .skills-cat-icon { width: 40px; height: 40px; border-radius: 10px; }
   .skills-cat-header h3 { font-size: 1rem; }
-  .skills-filter-btn { padding: 8px 14px; font-size: 0.82rem; }
+  .skills-filter-bar { gap: 8px; margin-bottom: 22px; }
+  .skills-filter-btn { padding: 8px 13px; font-size: 0.8rem; }
   .skill-tile { padding: 11px 12px; }
+  .skill-bar-info { gap: 8px; }
   .skill-level-badge { display: none; }
   .tools-bento-grid { grid-template-columns: 1fr; }
 
   /* --- Timeline --- */
-  .timeline { padding-left: 16px; }
-  .timeline-dot { left: -22px; width: 12px; height: 12px; }
+  .timeline { padding-left: 18px; }
+  .timeline::before { left: 5px; }
+  .timeline-dot { left: -18px; width: 12px; height: 12px; }
   .timeline-content { padding: 16px; }
   .timeline-title h3 { font-size: 1.1rem; }
+  .timeline-tasks li { padding-left: 24px; }
   .tech-tags { gap: 6px; }
   .tech-tag { font-size: 0.72rem; padding: 4px 8px; }
-  .sas-role-btn { padding: 8px 12px; font-size: 0.78rem; }
+  .sas-role-btn { flex: 1 1 auto; justify-content: center; padding: 8px 12px; font-size: 0.78rem; }
   .sas-viewer, .sas-guide-box { padding: 12px; }
-  .sas-stage-media { min-height: 200px; }
+  .sas-guide-step { padding: 10px; }
+  .sas-stage-media { min-height: 200px; max-height: 320px; }
+  .sas-stage-media img { max-height: 295px; }
+  .sas-stage-media.is-mobile img { max-height: 285px; border-width: 4px; border-radius: 18px; }
+  .sas-thumb-btn { width: 92px; height: 58px; }
+  .sas-thumb-btn.is-mobile { width: 50px; height: 80px; }
   .sas-zoom-btn { padding: 0 9px; font-size: 0.75rem; }
+  .sas-lightbox-body { gap: 6px; }
+  .sas-lb-arrow { width: 30px; height: 30px; }
+  .sas-lightbox-body img { max-width: calc(100% - 76px); }
 
   /* --- Projects --- */
   .project-card { padding: 16px; gap: 12px; }
@@ -2608,6 +2687,11 @@ section {
   .home-title-wrapper { font-size: 0.9rem; }
   .section-title { font-size: 1.5rem; }
   .about-bio-card h3 { font-size: 1.15rem; }
+  .about-bio-card,
+  .about-bento-card,
+  .about-profile-card,
+  .skills-bento-card { padding: 14px; }
+  .lang-bento-top { flex-wrap: wrap; }
   .contact-form { padding: 12px; }
   .timeline-content { padding: 12px; }
   .nav-link { font-size: 0.95rem; padding: 10px 12px; }

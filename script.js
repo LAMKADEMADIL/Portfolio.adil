@@ -78,11 +78,11 @@ const revealObserver = new IntersectionObserver((entries) => {
     if (entry.isIntersecting) {
       setTimeout(() => {
         entry.target.classList.add("visible");
-      }, index * 100);
+      }, index * 80);
       animateSkillBars(entry.target);
     }
   });
-}, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+}, { threshold: 0.04, rootMargin: "0px 0px -20px 0px" });
 
 document.querySelectorAll(".reveal").forEach(el => {
   revealObserver.observe(el);
@@ -110,7 +110,7 @@ const skillObserver = new IntersectionObserver((entries) => {
       });
     }
   });
-}, { threshold: 0.3 });
+}, { threshold: 0.1 });
 
 document.querySelectorAll(".skills-category").forEach(cat => {
   skillObserver.observe(cat);
@@ -296,18 +296,20 @@ function ovriresite(e) { handleLinkClick(e, "Pepsi Site", "Voulez-vous ouvrir mo
 
 
 /* ===== SMOOTH HOVER TILT ON CARDS ===== */
-document.querySelectorAll(".glass-card:not(.timeline-content)").forEach(card => {
-  card.addEventListener("mousemove", (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    card.style.transform = `perspective(1000px) rotateX(${-y * 4}deg) rotateY(${x * 4}deg) translateY(-4px)`;
-  });
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.querySelectorAll(".glass-card:not(.timeline-content)").forEach(card => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(1000px) rotateX(${-y * 4}deg) rotateY(${x * 4}deg) translateY(-4px)`;
+    });
 
-  card.addEventListener("mouseleave", () => {
-    card.style.transform = "";
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
   });
-});
+}
 
 /* ===== SAS APP SHOWCASE & GUIDE ===== */
 const SAS_SHOWCASE_DATA = {
